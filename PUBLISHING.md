@@ -1,10 +1,10 @@
 # Research Software Publishing Guide
 
-gflab provides a shared home for the laboratory's research code, scientific software, and reproducible research artifacts. Members can create repositories, add project collaborators, and publish their work independently. These conventions support efficient collaboration and durable research outputs without introducing a mandatory approval process or a uniform CI requirement.
+fenggaolab provides a shared home for the laboratory's research code, scientific software, and reproducible research artifacts. Members can create repositories, add project collaborators, and publish their work independently. These conventions support efficient collaboration and durable research outputs without introducing a mandatory approval process or a uniform CI requirement.
 
 ## Starting a Project
 
-Create a repository from [research-template](https://github.com/gflab/research-template/generate), selecting `gflab` as the owner, or upload an existing project to a new repository. Prefer the method or software name as the repository name. A continuously maintained package generally belongs in one repository rather than a separate copy for each publication.
+Create a repository from [research-template](https://github.com/fenggaolab/research-template/generate), selecting `fenggaolab` as the owner, or upload an existing project to a new repository. Prefer the method or software name as the repository name. A continuously maintained package generally belongs in one repository rather than a separate copy for each publication.
 
 Choose public or private visibility according to the stage of the work. Project maintainers can grant collaborators Write access directly and provide additional permissions where needed for repository management or releases. Direct commits are appropriate for routine work; use pull requests when discussion or review would be useful. Adapt or remove template components freely. No particular programming language, directory layout, or CI system is required.
 
@@ -21,7 +21,7 @@ Retain publication tags and releases unchanged. Publish corrections as new versi
 
 ## Distributing Packages
 
-Use the distribution channel that best serves the intended users: typically PyPI for Python, GitHub installation, CRAN, or Bioconductor for R, and `ghcr.io/gflab/<project>` for containers. GitHub serves as the shared source repository; packages do not need to move to GitHub Packages solely for consistency.
+Use the distribution channel that best serves the intended users: typically PyPI for Python, GitHub installation, CRAN, or Bioconductor for R, and `ghcr.io/fenggaolab/<project>` for containers. GitHub serves as the shared source repository; packages do not need to move to GitHub Packages solely for consistency.
 
 Members can create public and private GitHub Packages. The organization retains the default that packages inherit access from their source repository. Associate each package with its source repository and, after its first public release, verify installation or image retrieval without authentication where supported. Public source code does not automatically make a package public; verify package visibility explicitly. Configure maintainers and publishing authorization separately on external registries such as PyPI.
 

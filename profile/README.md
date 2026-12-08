@@ -33,12 +33,12 @@ The [lab research portfolio](https://fenggaolab.org/project/) provides further c
 
 ## Collaboration and Contact
 
-We welcome research collaborations, student inquiries, and contributions to our software. For questions about a particular tool or a reproducibility issue, please use that repository's Issues and consult our [contribution guidance](https://github.com/gflab/.github/blob/main/CONTRIBUTING.md).
+We welcome research collaborations, student inquiries, and contributions to our software. For questions about a particular tool or a reproducibility issue, please use that repository's Issues and consult our [contribution guidance](https://github.com/fenggaolab/.github/blob/main/CONTRIBUTING.md).
 
 For research collaborations, prospective student inquiries, or lab visits, contact [Feng Gao](mailto:gaof57@mail.sysu.edu.cn) or visit the lab's [contact page](https://fenggaolab.org/#contact). Current team information is available on the [People page](https://fenggaolab.org/people/).
 
 ## For Lab Members
 
-Start with the [research repository template](https://github.com/gflab/research-template/generate) and the [Research Software Publishing Guide](https://github.com/gflab/.github/blob/main/PUBLISHING.md). Members can create repositories and collaborate directly; templates and review practices can be adapted to each project.
+Start with the [research repository template](https://github.com/fenggaolab/research-template/generate) and the [Research Software Publishing Guide](https://github.com/fenggaolab/.github/blob/main/PUBLISHING.md). Members can create repositories and collaborate directly; templates and review practices can be adapted to each project.
 
 New lab open-source code and packages use **Apache License 2.0** by default, with documentation in professional academic English. Each repository identifies its authors, maintainers, license, and publication-specific versions. Data and model licenses are stated separately. Patient-level data must not be uploaded to GitHub, including private repositories.
