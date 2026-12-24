@@ -4,17 +4,7 @@ We are a research laboratory led by Professor Feng Gao at the Sixth Affiliated H
 
 [Lab Website (`fenggaolab.org`)](https://fenggaolab.org/) · [Research](https://fenggaolab.org/project/) · [AI Systems](https://fenggaolab.org/systems/) · [Publications](https://fenggaolab.org/publication/) · [People](https://fenggaolab.org/people/) · [**MedOPL Platform (`medopl.com`)**](https://medopl.com/)
 
-This organization hosts FengGao Lab's research software packages, analysis repositories, and publishing templates, and indexes representative lab studies. Our production cloud consoles, cross-platform clients, and the One Person Lab agent ecosystem are maintained on our sibling platform **[medopl.com](https://medopl.com/)** and [@gaofeng21cn](https://github.com/gaofeng21cn).
-
-## Open-Source Packages & Tools
-
-| Package | Focus | Resources |
-| --- | --- | --- |
-| **clinstats** (`R`) | Clinical research statistics toolkit: tidy ROC summaries, regression tables, survival cut points, expression cleaning, TCGA clinical extraction, and curated colorectal cancer datasets. | [Code](https://github.com/fenggaolab/clinstats) · [Docs](https://fenggaolab.github.io/clinstats/) |
-| **gfplot** (`R`) | Publication-ready figures for cancer bioinformatics: Kaplan–Meier and time-dependent ROC curves, risk scores, PCA, UMAP, LASSO, GSEA, and immune-infiltration plots. | [Code](https://github.com/fenggaolab/gfplot) · [Docs](https://fenggaolab.github.io/gfplot/) |
-| **StromaRank** (`Python`) | Fixed-panel benchmark comparing epithelial–stromal expression contrasts, patient rankings, and five-year survival concordance across senescence-related gene panels. | [Code](https://github.com/fenggaolab/stromarank) · [Zenodo](https://doi.org/10.5281/zenodo.25492745) |
-
-R package build configuration is tracked in [fenggaolab.r-universe.dev](https://github.com/fenggaolab/fenggaolab.r-universe.dev).
+This organization hosts FengGao Lab's research repositories and publishing templates, and indexes representative lab studies. Our production cloud consoles, cross-platform clients, and the One Person Lab agent ecosystem are maintained on our sibling platform **[medopl.com](https://medopl.com/)** and [@gaofeng21cn](https://github.com/gaofeng21cn).
 
 ## Selected Research Projects
 
