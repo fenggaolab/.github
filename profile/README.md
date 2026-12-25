@@ -49,6 +49,9 @@ For research collaborations, prospective student inquiries, or lab visits, conta
 
 ## For Lab Members
 
+- **Lab Handbook & SOPs (Private)**: [`fenggaolab-handbook`](../fenggaolab-handbook) — canonical author affiliations, sanitized funding acknowledgments, hospital submission/RDD & reimbursement/IRB SOPs, full publications index, and granted patent certificates (Read + Fork-PR for `@fenggaolab/lab-members`).
+- **Data Asset Catalog (Private)**: [`fenggaolab-data-catalog`](../fenggaolab-data-catalog) — metadata-only dataset registry and member storage inventory (Read + Fork-PR).
+
 Start with the [research repository template](https://github.com/fenggaolab/research-template/generate) and the [Research Software Publishing Guide](https://github.com/fenggaolab/.github/blob/main/PUBLISHING.md). Members can create repositories and collaborate directly; templates and review practices can be adapted to each project.
 
 New lab open-source code and packages use **Apache License 2.0** by default, with documentation in professional academic English. Each repository identifies its authors, maintainers, license, and publication-specific versions. Data and model licenses are stated separately. Patient-level data must not be uploaded to GitHub, including private repositories.
