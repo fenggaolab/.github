@@ -47,11 +47,14 @@ We welcome research collaborations, student inquiries, and contributions to our 
 
 For research collaborations, prospective student inquiries, or lab visits, contact [Feng Gao](mailto:gaof57@mail.sysu.edu.cn) or visit the lab's [contact page](https://fenggaolab.org/#contact). Current team information is available on the [People page](https://fenggaolab.org/people/).
 
-## For Lab Members
+## For Lab Members (Agent-Native Entrypoint)
 
-- **Lab Handbook & SOPs (Private)**: [`fenggaolab-handbook`](../fenggaolab-handbook) — canonical author affiliations, sanitized funding acknowledgments, hospital submission/RDD & reimbursement/IRB SOPs, full publications index, and granted patent certificates (Read + Fork-PR for `@fenggaolab/lab-members`).
+Authenticated `@fenggaolab` members can switch to the **Member** view on this organization page for the full internal repository router and copy-paste Agent bootstrap prompts, or install our Agent Skills directly (`npx skills add fenggaolab/fenggaolab-handbook`):
+
+- **Lab Handbook, Agent Skills & Full-Text Publication Corpus (Private)**: [`fenggaolab-handbook`](../fenggaolab-handbook) — single-source `AGENTS.md`, installable `skills/`, canonical author affiliations, sanitized funding acknowledgments, hospital submission/RDD & reimbursement/IRB SOPs, structured full-text Markdown corpus of published lab papers, and granted patent certificates (Read + Fork-PR for `@fenggaolab/lab-members`).
 - **Data Asset Catalog (Private)**: [`fenggaolab-data-catalog`](../fenggaolab-data-catalog) — metadata-only dataset registry and member storage inventory (Read + Fork-PR).
+- **Clinical AI Evaluation Templates (Public)**: [`eval-template-survey`](../eval-template-survey) (Track A blind clinician survey) · [`eval-template-app`](../eval-template-app) (Track B custom multimodal app).
 
-Start with the [research repository template](https://github.com/fenggaolab/research-template/generate) and the [Research Software Publishing Guide](https://github.com/fenggaolab/.github/blob/main/PUBLISHING.md). Members can create repositories and collaborate directly; templates and review practices can be adapted to each project.
+Start new research software repositories from the [research repository template](https://github.com/fenggaolab/research-template/generate) and consult the [Research Software Publishing Guide](https://github.com/fenggaolab/.github/blob/main/PUBLISHING.md).
 
 New lab open-source code and packages use **Apache License 2.0** by default, with documentation in professional academic English. Each repository identifies its authors, maintainers, license, and publication-specific versions. Data and model licenses are stated separately. Patient-level data must not be uploaded to GitHub, including private repositories.
