@@ -18,6 +18,11 @@ on:
         required: false
         default: ''
         type: string
+      allow_missing_token:
+        description: Allow template/dry repos without EVAL_DEPLOY_TOKEN to pass schema check and skip remote sync
+        required: false
+        default: false
+        type: boolean
       timeout-minutes:
         description: Job timeout in minutes
         required: false
@@ -38,6 +43,7 @@ jobs:
       EVAL_ORIGIN: ${{ inputs.eval_origin }}
       EVAL_SLUG: ${{ inputs.eval_slug }}
       EVAL_DEPLOY_TOKEN: ${{ secrets.EVAL_DEPLOY_TOKEN }}
+      ALLOW_MISSING_TOKEN: ${{ inputs.allow_missing_token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -66,6 +72,9 @@ jobs:
               assert obj.get("case_id") and obj.get("outputs"), f"Invalid case on line {idx}"
 
           if not token:
+              if os.environ.get("ALLOW_MISSING_TOKEN", "false").strip().lower() == "true":
+                  print("NOTICE: EVAL_DEPLOY_TOKEN not configured (template/dry repo); schema validation passed, skipping remote sync.")
+                  sys.exit(0)
               print("ERROR: Missing GitHub Secret EVAL_DEPLOY_TOKEN", file=sys.stderr)
               sys.exit(1)
 
