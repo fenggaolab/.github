@@ -1,0 +1,154 @@
+name: Reusable Eval App Deploy
+
+on:
+  workflow_call:
+    inputs:
+      eval_origin:
+        description: Eval control-plane origin URL
+        required: false
+        default: https://eval.example.org
+        type: string
+      eval_slug:
+        description: Optional explicit eval app slug override
+        required: false
+        default: ''
+        type: string
+      simulate_unhealthy:
+        description: Build & attempt deploy of a /healthz=500 image to verify automatic rollback
+        required: false
+        default: 'false'
+        type: string
+      test_command:
+        description: Pre-build unit/contract test command
+        required: false
+        default: python3 -m unittest discover -s tests -v
+        type: string
+      timeout-minutes:
+        description: Job timeout in minutes
+        required: false
+        default: 20
+        type: number
+    secrets:
+      EVAL_DEPLOY_TOKEN:
+        required: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ inputs.timeout-minutes }}
+    env:
+      EVAL_ORIGIN: ${{ inputs.eval_origin }}
+      EVAL_SLUG: ${{ inputs.eval_slug }}
+      EVAL_DEPLOY_TOKEN: ${{ secrets.EVAL_DEPLOY_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Run L0 contract unit tests
+        env:
+          TEST_COMMAND: ${{ inputs.test_command }}
+        run: bash -euo pipefail -c "$TEST_COMMAND"
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Compute lowercase GHCR image repository
+        id: meta
+        env:
+          SIMULATE_UNHEALTHY: ${{ inputs.simulate_unhealthy }}
+        run: |
+          IMAGE_REPO=$(echo "ghcr.io/${GITHUB_REPOSITORY}" | tr '[:upper:]' '[:lower:]')
+          TAG_SUFFIX="latest"
+          if [ "$SIMULATE_UNHEALTHY" = "true" ]; then
+            TAG_SUFFIX="unhealthy-drill"
+          fi
+          echo "image_repo=${IMAGE_REPO}" >> "$GITHUB_OUTPUT"
+          echo "tag_suffix=${TAG_SUFFIX}" >> "$GITHUB_OUTPUT"
+
+      - name: Build and push container image to GHCR (cached)
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          push: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          build-args: |
+            SIMULATE_UNHEALTHY=${{ inputs.simulate_unhealthy == 'true' && '1' || '0' }}
+          tags: |
+            ${{ steps.meta.outputs.image_repo }}:${{ steps.meta.outputs.tag_suffix }}
+            ${{ steps.meta.outputs.image_repo }}:${{ github.sha }}
+
+      - name: Trigger digest-pinned deploy via opl-eval-agent HMAC-SHA256
+        if: env.EVAL_DEPLOY_TOKEN != ''
+        env:
+          PINNED_IMAGE: "${{ steps.meta.outputs.image_repo }}@${{ steps.build.outputs.digest }}"
+          EXPECT_ROLLBACK: "${{ inputs.simulate_unhealthy == 'true' && '1' || '0' }}"
+          GHCR_USER: "${{ github.actor }}"
+          GHCR_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+        run: |
+          python3 - <<'PY'
+          import hashlib, hmac, json, os, sys, time, urllib.error, urllib.request
+
+          repo_name = os.environ.get("GITHUB_REPOSITORY", "").split("/")[-1]
+          slug = (os.environ.get("EVAL_SLUG") or "").strip()
+          if not slug:
+              slug = repo_name[5:] if repo_name.startswith("eval-") else repo_name
+          token = os.environ["EVAL_DEPLOY_TOKEN"].strip()
+          origin = (os.environ.get("EVAL_ORIGIN") or "https://eval.example.org").rstrip("/")
+          pinned_image = os.environ["PINNED_IMAGE"].strip()
+          expect_rollback = os.environ.get("EXPECT_ROLLBACK") == "1"
+          ghcr_user = (os.environ.get("GHCR_USER") or "x-access-token").strip()
+          ghcr_token = (os.environ.get("GHCR_TOKEN") or "").strip()
+
+          path = f"/_ops/apps/{slug}/deploy"
+          payload = {"image": pinned_image}
+          if ghcr_token:
+              payload["ghcr_user"] = ghcr_user
+              payload["ghcr_token"] = ghcr_token
+          body = json.dumps(payload, separators=(",", ":")).encode("utf-8")
+          ts = str(int(time.time()))
+          msg = f"{ts}\nPOST\n{path}\n{hashlib.sha256(body).hexdigest()}".encode("utf-8")
+          sig = hmac.new(token.encode("utf-8"), msg, hashlib.sha256).hexdigest()
+
+          req = urllib.request.Request(
+              f"{origin}{path}",
+              data=body,
+              headers={
+                  "Content-Type": "application/json",
+                  "X-Eval-Slug": slug,
+                  "X-Eval-Timestamp": ts,
+                  "X-Eval-Signature": sig,
+                  "User-Agent": "opl-eval-deploy-action/1.0",
+              },
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=45.0) as resp:
+                  text = resp.read().decode("utf-8")
+                  print(f"Deploy HTTP {resp.status}: {text}")
+                  if expect_rollback:
+                      print("ERROR: Expected unhealthy drill to fail and roll back!", file=sys.stderr)
+                      sys.exit(1)
+          except urllib.error.HTTPError as he:
+              err_body = he.read().decode("utf-8", "replace")
+              print(f"Deploy HTTP {he.code}: {err_body}")
+              if expect_rollback and he.code == 502 and '"rolled_back":true' in err_body.replace(" ", ""):
+                  print("Verified automatic rollback on unhealthy digest drill.")
+                  sys.exit(0)
+              sys.exit(1)
+          PY
