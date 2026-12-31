@@ -51,9 +51,9 @@ For research collaborations, prospective student inquiries, or lab visits, conta
 
 Authenticated `@fenggaolab` members can switch to the **Member** view on this organization page for the full internal repository router and copy-paste Agent bootstrap prompts, or install our Agent Skills directly (`npx skills add fenggaolab/fenggaolab-handbook`):
 
-- **Lab Handbook, Agent Skills & Full-Text Publication Corpus (Private)**: [`fenggaolab-handbook`](../fenggaolab-handbook) — single-source `AGENTS.md`, installable `skills/`, canonical author affiliations, sanitized funding acknowledgments, hospital submission/RDD & reimbursement/IRB SOPs, structured full-text Markdown corpus of published lab papers, and granted patent certificates (Read + Fork-PR for `@fenggaolab/lab-members`).
-- **Data Asset Catalog (Private)**: [`fenggaolab-data-catalog`](../fenggaolab-data-catalog) — metadata-only dataset registry and member storage inventory (Read + Fork-PR).
-- **Clinical AI Evaluation Templates (Public)**: [`eval-template-survey`](../eval-template-survey) (Track A blind clinician survey) · [`eval-template-app`](../eval-template-app) (Track B custom multimodal app).
+- **Lab Handbook, Agent Skills & Full-Text Publication Corpus (Private)**: [`fenggaolab-handbook`](https://github.com/fenggaolab/fenggaolab-handbook) — single-source `AGENTS.md`, installable `skills/`, canonical author affiliations, sanitized funding acknowledgments, hospital submission/RDD & reimbursement/IRB SOPs, structured full-text Markdown corpus of published lab papers, and granted patent certificates (Read + Fork-PR for `@fenggaolab/lab-members`).
+- **Data Asset Catalog (Private)**: [`fenggaolab-data-catalog`](https://github.com/fenggaolab/fenggaolab-data-catalog) — metadata-only dataset registry and member storage inventory (Read + Fork-PR).
+- **Clinical AI Evaluation Templates (Public)**: [`eval-template-survey`](https://github.com/fenggaolab/eval-template-survey) (Track A blind clinician survey) · [`eval-template-app`](https://github.com/fenggaolab/eval-template-app) (Track B custom multimodal app).
 
 Start new research software repositories from the [research repository template](https://github.com/fenggaolab/research-template/generate) and consult the [Research Software Publishing Guide](https://github.com/fenggaolab/.github/blob/main/PUBLISHING.md).
 
