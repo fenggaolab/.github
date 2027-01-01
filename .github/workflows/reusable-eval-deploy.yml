@@ -3,6 +3,11 @@ name: Reusable Eval App Deploy
 on:
   workflow_call:
     inputs:
+      runner:
+        description: Runner label (defaults to ubuntu-24.04; override with self-hosted label for private repos)
+        required: false
+        default: ubuntu-24.04
+        type: string
       eval_origin:
         description: Eval control-plane origin URL
         required: false
@@ -38,7 +43,7 @@ permissions:
 
 jobs:
   build-and-deploy:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: ${{ inputs.timeout-minutes }}
     env:
       EVAL_ORIGIN: ${{ inputs.eval_origin }}
